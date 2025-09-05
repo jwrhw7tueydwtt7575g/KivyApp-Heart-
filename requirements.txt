@@ -1,0 +1,32 @@
+# Core Kivy and KivyMD for UI
+kivy>=2.1.0
+kivymd>=1.1.1
+
+# Machine Learning and Data Science
+numpy
+scikit-learn
+pandas
+
+# Model Serialization
+pickle-mixin
+
+# Database: SQLite (built-in), MongoDB, and .env support
+pymongo
+python-dotenv
+
+# Password hashing for MongoDB users
+bcrypt
+
+# For compatibility with .pkl files (joblib is often used, but not required here)
+joblib
+
+# If you use matplotlib for plotting (not seen in code, but common in ML apps)
+ matplotlib
+
+# If you use TensorFlow or PyTorch models (not seen in code, but for ML expansion)
+
+# If you use PIL for image processing (not seen in code, but for ML expansion)
+pillow
+
+# If you use OpenCV for image processing (not seen in code, but for ML expansion)
+

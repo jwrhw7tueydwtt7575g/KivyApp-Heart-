@@ -1,0 +1,250 @@
+
+ScreenManager:
+	SignupScreen:
+	LoginScreen:
+	MainScreen:
+	ResultScreen:
+	HistoryScreen:
+
+<SignupScreen>:
+	name: 'signup'
+	MDBoxLayout:
+		orientation: 'vertical'
+		padding: 20
+		spacing: 20
+		md_bg_color: app.theme_cls.bg_dark
+		MDIcon:
+			icon: 'account-plus'
+			halign: 'center'
+			font_size: '64sp'
+			theme_text_color: 'Custom'
+			text_color: app.theme_cls.primary_color
+		MDLabel:
+			text: 'Sign Up'
+			halign: 'center'
+			font_style: 'H4'
+		MDTextField:
+			id: signup_username
+			hint_text: 'Username'
+			mode: 'rectangle'
+			icon_left: 'account'
+		MDTextField:
+			id: signup_password
+			hint_text: 'Password'
+			password: True
+			mode: 'rectangle'
+			icon_left: 'lock'
+		MDRaisedButton:
+			text: 'Register'
+			icon: 'check'
+			pos_hint: {'center_x': 0.5}
+			on_release: app.signup(signup_username.text, signup_password.text)
+		MDTextButton:
+			text: 'Go to Login'
+			icon: 'login'
+			pos_hint: {'center_x': 0.5}
+			on_release: app.go_to_login()
+
+<LoginScreen>:
+	name: 'login'
+	MDBoxLayout:
+		orientation: 'vertical'
+		padding: 20
+		spacing: 20
+		md_bg_color: app.theme_cls.bg_dark
+		MDIcon:
+			icon: 'login'
+			halign: 'center'
+			font_size: '64sp'
+			theme_text_color: 'Custom'
+			text_color: app.theme_cls.primary_color
+		MDLabel:
+			text: 'Login'
+			halign: 'center'
+			font_style: 'H4'
+		MDTextField:
+			id: login_username
+			hint_text: 'Username'
+			mode: 'rectangle'
+			icon_left: 'account'
+		MDTextField:
+			id: login_password
+			hint_text: 'Password'
+			password: True
+			mode: 'rectangle'
+			icon_left: 'lock'
+		MDRaisedButton:
+			text: 'Login'
+			icon: 'login'
+			pos_hint: {'center_x': 0.5}
+			on_release: app.login(login_username.text, login_password.text)
+		MDTextButton:
+			text: 'Go to Signup'
+			icon: 'account-plus'
+			pos_hint: {'center_x': 0.5}
+			on_release: app.go_to_signup()
+
+<MainScreen>:
+	name: 'main'
+	ScrollView:
+		MDBoxLayout:
+			orientation: 'vertical'
+			size_hint_y: None
+			height: self.minimum_height
+			padding: 12
+			spacing: 16
+			md_bg_color: app.theme_cls.bg_normal
+			MDIcon:
+				icon: 'heart-pulse'
+				halign: 'center'
+				font_size: '64sp'
+				theme_text_color: 'Custom'
+				text_color: app.theme_cls.primary_color
+			MDLabel:
+				text: 'Heart Attack Risk Prediction'
+				halign: 'center'
+				font_style: 'H5'
+			MDCard:
+				orientation: 'vertical'
+				padding: 16
+				spacing: 12
+				size_hint_y: None
+				height: self.minimum_height
+				elevation: 8
+				MDTextField:
+					id: age
+					hint_text: 'Age'
+					input_filter: 'int'
+					mode: 'rectangle'
+					icon_left: 'calendar'
+				MDTextField:
+					id: sex
+					hint_text: 'Sex (0 female / 1 male)'
+					input_filter: 'int'
+					mode: 'rectangle'
+					icon_left: 'gender-male-female'
+				MDTextField:
+					id: chest_pain
+					hint_text: 'Chest Pain Type (0-3)'
+					input_filter: 'int'
+					mode: 'rectangle'
+					icon_left: 'alert'
+				MDTextField:
+					id: resting_bp
+					hint_text: 'Resting Blood Pressure'
+					input_filter: 'int'
+					mode: 'rectangle'
+					icon_left: 'water'
+				MDTextField:
+					id: cholesterol
+					hint_text: 'Cholesterol (mg/dl)'
+					input_filter: 'int'
+					mode: 'rectangle'
+					icon_left: 'food'
+				MDTextField:
+					id: fasting_blood_sugar
+					hint_text: 'Fasting Blood Sugar (0/1)'
+					input_filter: 'int'
+					mode: 'rectangle'
+					icon_left: 'blood-bag'
+				MDTextField:
+					id: resting_ecg
+					hint_text: 'Resting ECG (0/1/2)'
+					input_filter: 'int'
+					mode: 'rectangle'
+					icon_left: 'pulse'
+				MDTextField:
+					id: max_heart_rate
+					hint_text: 'Max Heart Rate'
+					input_filter: 'int'
+					mode: 'rectangle'
+					icon_left: 'heart'
+				MDTextField:
+					id: exercise_angina
+					hint_text: 'Exercise Induced Angina (0/1)'
+					input_filter: 'int'
+					mode: 'rectangle'
+					icon_left: 'run'
+				MDTextField:
+					id: oldpeak
+					hint_text: 'Oldpeak (ST depression)'
+					input_filter: 'float'
+					mode: 'rectangle'
+					icon_left: 'chart-line'
+				MDTextField:
+					id: st_slope
+					hint_text: 'ST Slope (0/1/2)'
+					input_filter: 'int'
+					mode: 'rectangle'
+					icon_left: 'stairs'
+				MDRaisedButton:
+					text: 'Predict'
+					icon: 'magnify'
+					pos_hint: {'center_x': 0.5}
+					on_release: root.do_predict()
+			MDBoxLayout:
+				size_hint_y: None
+				height: '44dp'
+				spacing: 16
+				MDRaisedButton:
+					text: 'History'
+					icon: 'history'
+					on_release: app.go_to_history()
+				MDFlatButton:
+					text: 'Logout'
+					icon: 'logout'
+					on_release: root.do_logout()
+
+<ResultScreen>:
+	name: 'result'
+	MDBoxLayout:
+		orientation: 'vertical'
+		padding: 20
+		spacing: 20
+		md_bg_color: app.theme_cls.bg_dark
+		MDIcon:
+			icon: 'chart-bar'
+			halign: 'center'
+			font_size: '64sp'
+			theme_text_color: 'Custom'
+			text_color: app.theme_cls.primary_color
+		MDLabel:
+			id: result_label
+			text: ''
+			halign: 'center'
+			font_style: 'H5'
+		MDRaisedButton:
+			text: 'Back to Main'
+			icon: 'arrow-left'
+			pos_hint: {'center_x': 0.5}
+			on_release: app.go_to_main()
+
+<HistoryScreen>:
+	name: 'history'
+	MDBoxLayout:
+		orientation: 'vertical'
+		padding: 20
+		spacing: 20
+		md_bg_color: app.theme_cls.bg_normal
+		MDIcon:
+			icon: 'history'
+			halign: 'center'
+			font_size: '64sp'
+			theme_text_color: 'Custom'
+			text_color: app.theme_cls.primary_color
+		MDLabel:
+			text: 'Prediction History'
+			halign: 'center'
+			font_style: 'H5'
+		ScrollView:
+			MDList:
+				id: history_grid
+		MDRaisedButton:
+			text: 'Back to Main'
+			icon: 'arrow-left'
+			pos_hint: {'center_x': 0.5}
+			on_release: app.go_to_main()
+
+
+
+
